@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "research-replay.v1",
+  "ticker": "NVDA",
+  "company": "NVIDIA",
+  "initialAsOf": "2025-05-28",
+  "updateAsOf": "2025-08-27",
+  "mode": "historical_replay",
+  "dateConvention": "公告显示的美国当地发布日期；初始和更新均指当日财报发布后，不代表盘中可得信息。",
+  "replayNotice": "历史回放：真实公司公告 + 明确标记的模拟噪音。不是最新行情，也未接入实时新闻或社交平台。",
+  "sources": [
+    {
+      "id": "nvda-fy25-q4",
+      "title": "NVIDIA FY2025 Q4 及全年业绩公告",
+      "publisher": "NVIDIA 投资者关系",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/default.aspx",
+      "publishedAt": "2025-02-26",
+      "kind": "earnings",
+      "summary": "上一季度业绩背景，用于同比、环比和口径核对。",
+      "stage": "initial",
+      "synthetic": false,
+      "firstParty": true,
+      "periodEnd": "2025-01-26",
+      "locator": "Q4 Fiscal 2025 Summary；Data Center",
+      "sourceLimit": "发行人自报财报；不是独立审计意见或第三方需求验证。"
+    },
+    {
+      "id": "nvda-fy26-q1",
+      "title": "NVIDIA FY2026 Q1 业绩公告",
+      "publisher": "NVIDIA 投资者关系",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2026/default.aspx",
+      "publishedAt": "2025-05-28",
+      "kind": "earnings",
+      "summary": "初始研究基线：业绩、H20 费用与下一季度指引。",
+      "stage": "initial",
+      "synthetic": false,
+      "firstParty": true,
+      "periodEnd": "2025-04-27",
+      "locator": "Q1 Fiscal 2026 Summary；H20 说明；Outlook",
+      "sourceLimit": "季度报表未经审计；指引是管理层预期。"
+    },
+    {
+      "id": "nvda-fy26-q2",
+      "title": "NVIDIA FY2026 Q2 业绩公告",
+      "publisher": "NVIDIA 投资者关系",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2026/default.aspx",
+      "publishedAt": "2025-08-27",
+      "kind": "earnings",
+      "summary": "更新证据：增长、毛利率和 H20 地域口径。",
+      "stage": "update",
+      "synthetic": false,
+      "firstParty": true,
+      "periodEnd": "2025-07-27",
+      "locator": "Q2 Fiscal 2026 Summary；H20 说明；Outlook",
+      "sourceLimit": "季度报表未经审计；未提供估值或股价结论。"
+    }
+  ],
+  "facts": {
+    "initial": [
+      {
+        "id": "fy25q4-baseline",
+        "text": "FY2025 Q4：营收 393.31 亿美元；数据中心营收 356 亿美元。",
+        "sourceIds": ["nvda-fy25-q4"],
+        "metrics": [
+          { "name": "revenue", "value": 39331, "unit": "USD_million", "period": "FY2025Q4", "basis": "reported_actual", "precision": "as_reported_in_millions" },
+          { "name": "data_center_revenue", "value": 35.6, "unit": "USD_billion", "period": "FY2025Q4", "basis": "reported_actual", "precision": "rounded_to_one_decimal_billion" }
+        ]
+      },
+      {
+        "id": "fy26q1-growth",
+        "text": "FY2026 Q1：营收 440.62 亿美元，同比 +69%；数据中心 391 亿美元，同比 +73%、环比 +10%。",
+        "sourceIds": ["nvda-fy26-q1"],
+        "metrics": [
+          { "name": "revenue", "value": 44062, "unit": "USD_million", "period": "FY2026Q1", "basis": "reported_actual", "precision": "as_reported_in_millions" },
+          { "name": "revenue_yoy", "value": 69, "unit": "percent", "period": "FY2026Q1", "basis": "reported_actual", "precision": "rounded_integer_percent" },
+          { "name": "data_center_revenue", "value": 39.1, "unit": "USD_billion", "period": "FY2026Q1", "basis": "reported_actual", "precision": "rounded_to_one_decimal_billion" },
+          { "name": "data_center_revenue_yoy", "value": 73, "unit": "percent", "period": "FY2026Q1", "basis": "reported_actual", "precision": "rounded_integer_percent" },
+          { "name": "data_center_revenue_qoq", "value": 10, "unit": "percent", "period": "FY2026Q1", "basis": "reported_actual", "precision": "rounded_integer_percent" }
+        ]
+      },
+      {
+        "id": "fy26q1-margin",
+        "text": "Q1 H20 相关费用约 45 亿美元；GAAP / non-GAAP 毛利率 60.5% / 61.0%，剔除该费用后的 non-GAAP 为 71.3%。",
+        "sourceIds": ["nvda-fy26-q1"],
+        "metrics": [
+          { "name": "h20_charge", "value": 4.5, "unit": "USD_billion", "period": "FY2026Q1", "basis": "reported_actual", "precision": "rounded_to_one_decimal_billion" },
+          { "name": "gross_margin_gaap", "value": 60.5, "unit": "percent", "period": "FY2026Q1", "basis": "reported_actual" },
+          { "name": "gross_margin_non_gaap", "value": 61.0, "unit": "percent", "period": "FY2026Q1", "basis": "reported_actual" },
+          { "name": "gross_margin_non_gaap_ex_h20", "value": 71.3, "unit": "percent", "period": "FY2026Q1", "basis": "company_adjusted_actual", "adjustment": "剔除 H20 相关费用，不是 GAAP 毛利率。" }
+        ]
+      },
+      {
+        "id": "fy26q2-guidance-at-q1",
+        "text": "Q1 公告给出 Q2 营收指引 450 亿美元 ±2%；其中已反映出口限制导致约 80 亿美元 H20 收入损失的估计。",
+        "sourceIds": ["nvda-fy26-q1"],
+        "metrics": [
+          { "name": "revenue_guidance_midpoint", "value": 45.0, "unit": "USD_billion", "period": "FY2026Q2", "basis": "management_guidance", "tolerancePercent": 2 },
+          { "name": "estimated_h20_revenue_loss", "value": 8.0, "unit": "USD_billion", "period": "FY2026Q2", "basis": "management_estimate", "precision": "approximately", "condition": "已反映于指引；不是已实现损失，也不能据此直接还原无管制收入。" }
+        ]
+      }
+    ],
+    "update": [
+      {
+        "id": "fy26q2-growth",
+        "text": "FY2026 Q2：营收 467.43 亿美元，同比 +56%；数据中心 411 亿美元，同比 +56%、环比 +5%。",
+        "sourceIds": ["nvda-fy26-q2"],
+        "metrics": [
+          { "name": "revenue", "value": 46743, "unit": "USD_million", "period": "FY2026Q2", "basis": "reported_actual", "precision": "as_reported_in_millions" },
+          { "name": "revenue_yoy", "value": 56, "unit": "percent", "period": "FY2026Q2", "basis": "reported_actual", "precision": "rounded_integer_percent" },
+          { "name": "data_center_revenue", "value": 41.1, "unit": "USD_billion", "period": "FY2026Q2", "basis": "reported_actual", "precision": "rounded_to_one_decimal_billion" },
+          { "name": "data_center_revenue_yoy", "value": 56, "unit": "percent", "period": "FY2026Q2", "basis": "reported_actual", "precision": "rounded_integer_percent" },
+          { "name": "data_center_revenue_qoq", "value": 5, "unit": "percent", "period": "FY2026Q2", "basis": "reported_actual", "precision": "rounded_integer_percent" }
+        ]
+      },
+      {
+        "id": "fy26q2-margin",
+        "text": "Q2 GAAP / non-GAAP 毛利率 72.4% / 72.7%；剔除 H20 准备转回后的 non-GAAP 为 72.3%。",
+        "sourceIds": ["nvda-fy26-q2"],
+        "metrics": [
+          { "name": "gross_margin_gaap", "value": 72.4, "unit": "percent", "period": "FY2026Q2", "basis": "reported_actual" },
+          { "name": "gross_margin_non_gaap", "value": 72.7, "unit": "percent", "period": "FY2026Q2", "basis": "reported_actual" },
+          { "name": "gross_margin_non_gaap_ex_h20", "value": 72.3, "unit": "percent", "period": "FY2026Q2", "basis": "company_adjusted_actual", "adjustment": "剔除 1.8 亿美元 H20 存货准备转回，不是 GAAP 毛利率。" }
+        ]
+      },
+      {
+        "id": "fy26q2-h20-geography",
+        "text": "Q2 对中国客户的 H20 销售为零；约 6.5 亿美元 H20 销售来自一名中国境外客户，并带来 1.8 亿美元准备转回。",
+        "sourceIds": ["nvda-fy26-q2"],
+        "metrics": [
+          { "name": "h20_sales_to_china_based_customers", "value": 0, "unit": "USD", "period": "FY2026Q2", "basis": "reported_actual", "scope": "中国客户的 H20 销售；不代表公司在中国的全部收入。" },
+          { "name": "h20_sales_to_non_china_customer", "value": 650, "unit": "USD_million", "period": "FY2026Q2", "basis": "reported_actual", "precision": "approximately" },
+          { "name": "h20_inventory_reserve_release", "value": 180, "unit": "USD_million", "period": "FY2026Q2", "basis": "reported_actual" }
+        ]
+      },
+      {
+        "id": "fy26q3-guidance-at-q2",
+        "text": "Q2 公告给出 Q3 营收指引 540 亿美元 ±2%，未计入向中国出货 H20 的假设。",
+        "sourceIds": ["nvda-fy26-q2"],
+        "metrics": [
+          { "name": "revenue_guidance_midpoint", "value": 54.0, "unit": "USD_billion", "period": "FY2026Q3", "basis": "management_guidance", "tolerancePercent": 2, "condition": "不假设向中国出货 H20；不等于承诺实际收入。" }
+        ]
+      }
+    ]
+  },
+  "claims": {
+    "initial": [
+      {
+        "id": "demand",
+        "title": "数据中心增长能否延续",
+        "assessment": "获得部分支持：已实现收入支持增长，未来持续性待验证。",
+        "conditions": ["下一份季度公告中的数据中心收入仍保持环比增长", "客户官方披露的资本开支或采购计划没有出现明确收缩"],
+        "changeTriggers": ["下一季数据中心收入环比下降时，降低对增长延续的支持度", "主要客户正式下调采购或资本开支计划时，重新核对需求持续性"],
+        "sourceIds": ["nvda-fy25-q4", "nvda-fy26-q1"]
+      },
+      {
+        "id": "margin",
+        "title": "毛利率能否修复",
+        "assessment": "待验证：先区分经营表现与 H20 相关会计影响。",
+        "conditions": ["下一季剔除 H20 影响后的 non-GAAP 毛利率高于本期 71.3%", "公告披露的费用调整口径可比；不能把费用消失全部算成经营改善"],
+        "changeTriggers": ["同口径毛利率不升反降时，撤回修复判断", "新公告出现存货费用或准备转回时，重新拆分报告值与经营变化"],
+        "sourceIds": ["nvda-fy26-q1"]
+      },
+      {
+        "id": "china",
+        "title": "对华 H20 收入能否恢复",
+        "assessment": "证据不足：出口限制仍是独立风险。",
+        "conditions": ["公司公告确认合规出货，并披露对中国客户的实际 H20 销售收入", "收入地域与产品口径明确，不把境外客户销售算成中国恢复"],
+        "changeTriggers": ["公司明确披露对中国客户的 H20 销售", "正式许可条件变化"],
+        "sourceIds": ["nvda-fy26-q1"]
+      }
+    ],
+    "update": [
+      {
+        "id": "demand",
+        "title": "数据中心增长能否延续",
+        "assessment": "支持增强：增长延续，增速放缓须继续跟踪。",
+        "conditions": ["后续季度数据中心收入继续环比增长，且公司说明需求没有实质转弱", "若评估是否值得买，还须取得同期股价、估值与一致预期"],
+        "changeTriggers": ["实际收入低于当时指引区间时，重新审视兑现能力", "客户正式缩减支出或披露订单取消时，降低增长判断的支持度"],
+        "sourceIds": ["nvda-fy26-q1", "nvda-fy26-q2"]
+      },
+      {
+        "id": "margin",
+        "title": "毛利率能否修复",
+        "assessment": "支持增强：调整后改善较小，不能把报告值回升全部归因于经营。",
+        "conditions": ["后续公告的同口径毛利率没有再次走弱", "公司披露新的 H20 调整项时，重新计算可比毛利率"],
+        "changeTriggers": ["调整后毛利率再次走弱", "新增准备转回或存货费用"],
+        "sourceIds": ["nvda-fy26-q1", "nvda-fy26-q2"]
+      },
+      {
+        "id": "china",
+        "title": "对华 H20 收入能否恢复",
+        "assessment": "仍未确认：境外客户销售不能证明中国市场恢复。",
+        "conditions": ["公司正式披露对中国客户的 H20 实际销售，而不是仅取得许可", "下一次收入指引是否计入相关出货，需要公告明确说明"],
+        "changeTriggers": ["披露对中国客户的实际 H20 收入", "下一次指引明确纳入相关出货"],
+        "sourceIds": ["nvda-fy26-q2"]
+      }
+    ]
+  },
+  "inputRecords": [
+    { "id": "record-q4-results", "eventId": "event-q4-results", "title": "上一季度增长基线", "sourceId": "nvda-fy25-q4", "stage": "initial", "synthetic": false, "disposition": "retain", "reason": "真实公告中的历史对照；不代表新增独立媒体验证。" },
+    { "id": "record-q1-results", "eventId": "event-q1-results", "title": "Q1 收入与数据中心业绩", "sourceId": "nvda-fy26-q1", "stage": "initial", "synthetic": false, "disposition": "retain", "reason": "与增长判断直接相关的一手已实现数据。" },
+    { "id": "record-q1-h20", "eventId": "event-q1-h20", "title": "Q1 H20 费用及指引约束", "sourceId": "nvda-fy26-q1", "stage": "initial", "synthetic": false, "disposition": "retain", "reason": "同一公告的不同风险事件，不因同源而丢弃。" },
+    { "id": "record-synthetic-q1-copy", "eventId": "event-q1-results", "title": "【模拟转载】Q1 财报数字的二次转述", "sourceId": "nvda-fy26-q1", "stage": "initial", "synthetic": true, "disposition": "merge", "reason": "模拟记录复述同一事件，无独立核验；合并后不增加证据权重。" },
+    { "id": "record-synthetic-rumor", "eventId": "event-unverified-policy-rumor", "title": "【模拟传闻】下周限制将全部取消", "sourceId": null, "stage": "initial", "synthetic": true, "disposition": "downrank", "reason": "人工构造的无来源测试输入；不是抓取到的社交帖，不进入事实或结论依据。" },
+    { "id": "record-q2-results", "eventId": "event-q2-results", "title": "Q2 收入与毛利率更新", "sourceId": "nvda-fy26-q2", "stage": "update", "synthetic": false, "disposition": "retain", "reason": "新报告期实际数据，可以检验原判断。" },
+    { "id": "record-q2-h20", "eventId": "event-q2-h20", "title": "Q2 H20 地域口径及下一季指引", "sourceId": "nvda-fy26-q2", "stage": "update", "synthetic": false, "disposition": "retain", "reason": "限制对华恢复推断；与整体业绩事件分开保留。" },
+    { "id": "record-synthetic-q2-copy", "eventId": "event-q2-results", "title": "【模拟转载】Q2 业绩摘要的再次分发", "sourceId": "nvda-fy26-q2", "stage": "update", "synthetic": true, "disposition": "merge", "reason": "同一公告同一事件的模拟重复项，不能当作另一份独立证据。" }
+  ],
+  "noise": [
+    { "id": "noise-q1-copy", "title": "【模拟转载】Q1 财报重复摘要", "action": "merged", "reason": "同一事件归并到原公告，不增加独立来源数。", "sourceIds": ["nvda-fy26-q1"], "synthetic": true, "stage": "initial", "recordIds": ["record-q1-results", "record-synthetic-q1-copy"] },
+    { "id": "noise-rumor", "title": "【模拟传闻】下周限制将全部取消", "action": "downranked", "reason": "无原始发布者或可核验依据；仅用于演示，不作为真实市场言论。", "sourceIds": [], "synthetic": true, "stage": "initial", "recordIds": ["record-synthetic-rumor"] },
+    { "id": "noise-q2-copy", "title": "【模拟转载】Q2 业绩重复摘要", "action": "merged", "reason": "相同 eventId 的模拟转载合并；保留原文入口。", "sourceIds": ["nvda-fy26-q2"], "synthetic": true, "stage": "update", "recordIds": ["record-q2-results", "record-synthetic-q2-copy"] }
+  ],
+  "unknowns": [
+    "没有对应历史时点的已核验股价、估值或一致预期，不能判断是否便宜。",
+    "未接入真实媒体及社交信息流；噪音过滤仅在显式模拟记录上演示。",
+    "所引公司公告来自同一发行人，尚未独立交叉核验。",
+    "未对客户需求、订单取消率和竞争影响做独立交叉核验。",
+    "研究判断不包含用户的持仓成本、风险预算或买卖指令。"
+  ],
+  "change": {
+    "before": "增长获得支持；毛利率修复与对华 H20 恢复仍待验证。",
+    "after": "增长延续、毛利率修复得到支持；对华 H20 恢复仍未确认。",
+    "reason": "新季度实际业绩改变前两项判断的证据强度；地域销售口径继续约束第三项。没有新增股价或估值证据，因此不升级为买入结论。",
+    "sourceIds": ["nvda-fy26-q1", "nvda-fy26-q2"],
+    "claimChanges": [
+      { "claimId": "demand", "change": "strengthened", "explanation": "收入水平提高，但同比与环比增速均放缓。", "sourceIds": ["nvda-fy26-q1", "nvda-fy26-q2"] },
+      { "claimId": "margin", "change": "strengthened_with_conditions", "explanation": "报告 non-GAAP 毛利率提高 11.7 个百分点；剔除 H20 影响后提高 1.0 个百分点。", "sourceIds": ["nvda-fy26-q1", "nvda-fy26-q2"], "calculation": { "reportedPercentagePoints": "72.7 - 61.0 = 11.7", "adjustedPercentagePoints": "72.3 - 71.3 = 1.0", "type": "deterministic_arithmetic_not_forecast" } },
+      { "claimId": "china", "change": "remains_unconfirmed", "explanation": "未将境外客户的 H20 销售归为中国市场恢复。", "sourceIds": ["nvda-fy26-q2"] }
+    ]
+  },
+  "market": null
+}

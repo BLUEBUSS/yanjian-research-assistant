@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="description" content="研见：把纷繁的市场信息，变成有证据、有条件、可追踪的判断。">
+  <title>研见 · 让判断有依据</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c6258'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='40' fill='white'%3E研%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a href="#query-input" class="skip-link">跳到研究提问</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="研究导航">
+      <a href="/" class="brand" aria-label="研见首页"><span class="brand-seal" aria-hidden="true">研</span><span class="brand-name">研见<span>RESEARCH WITH REASONS</span></span></a>
+      <button class="new-research" data-action="new"><span aria-hidden="true">＋</span> 开始自由研究 <span class="new-arrow" aria-hidden="true">↗</span></button>
+      <div class="sidebar-section-label">工作空间 <span>WORKSPACE</span></div>
+      <button class="nav-item active" data-action="home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM12 3h5v6h-5zM3 12h6v5H3zM12 12h5v5h-5z"/></svg><span>研究工作台</span><span class="nav-dot"></span></button>
+      <button class="nav-item" data-action="watchlist"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14l-5-3-5 3z"/></svg><span>我的关注</span><span class="nav-count" id="watch-count">0</span></button>
+      <a href="/review.html" class="review-guide-link"><span class="review-guide-icon" aria-hidden="true">↗</span><span><strong>交付说明 / 考官导览</strong><small>产品思考 · 评估设计 · 基金场景</small></span></a>
+      <div class="saved-header"><span class="sidebar-section-label">已保存的判断</span><span class="subtle-plus" aria-hidden="true">＋</span></div>
+      <div class="saved-list" id="saved-list"><p class="saved-empty">值得关注的，不只是价格。<br>研究后保存一条判断，<br>看看什么会让它改变。</p></div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="compass-mark" aria-hidden="true">✳</span><p>不止告诉你结论。<br><strong>也告诉你，为什么。</strong></p></div>
+        <button class="about-link" data-action="about"><span aria-hidden="true">ⓘ</span> 产品说明与数据边界 <span aria-hidden="true">↗</span></button>
+        <div class="local-note"><span class="status-dot"></span> 本地工作空间 <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumbs"><button class="mobile-menu icon-button" data-action="menu" aria-label="展开导航" aria-expanded="false">☰</button><span>工作空间</span><span class="breadcrumb-slash">/</span><strong id="page-name">研究工作台</strong></div>
+        <div class="topbar-tools"><span class="connection-status" id="connection-status"><span class="status-dot neutral"></span> 正在检查服务</span><label class="mode-select-label"><span class="sr-only">研究模式</span><select id="mode-select" aria-describedby="mode-note"><option value="live">自由研究</option><option value="replay">历史案例回放</option></select></label><span class="avatar" title="本地访客">访</span></div>
+      </header>
+
+      <div class="workspace-scroll" id="workspace-scroll">
+        <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+          <div class="welcome-topline"><span class="eyebrow"><span class="status-dot"></span> YOUR RESEARCH, IN FOCUS</span><span class="welcome-edition">RESEARCH NOTE / 001</span></div>
+          <div class="welcome-hero"><div class="welcome-copy"><p class="welcome-intro">市场每天都在说很多话。</p><h1 id="welcome-title">看清信息，<br>形成<span class="headline-emphasis">自己的判断<span class="emphasis-line" aria-hidden="true"></span></span>。</h1><p class="hero-description">把新闻、财报和行情放在一起看。<br>留下关键证据，也看见判断的边界。</p></div>
+            <div class="research-art" aria-hidden="true"><div class="art-grid"></div><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><div class="art-paper paper-back"><span></span><span></span><span></span></div><div class="art-paper paper-front"><div class="art-paper-top"><span class="art-ticker">RESEARCH</span><span class="art-circle"></span></div><div class="art-headline">信息有很多。<br><em>依据，更重要。</em></div><div class="art-rule"></div><div class="art-row"><span class="art-check">✓</span><span>事实</span><span class="art-line long"></span></div><div class="art-row"><span class="art-check">↗</span><span>推断</span><span class="art-line"></span></div><div class="art-row"><span class="art-check">?</span><span>未知</span><span class="art-line short"></span></div></div><div class="art-stamp">EVIDENCE<br><span>BEFORE OPINION</span></div><span class="art-spark">✳</span></div>
+          </div>
+          <div class="prompt-heading"><h2>自由研究，从你关心的股票开始</h2><span>输入公司名称或股票代码</span></div>
+          <p class="research-availability" id="research-availability" role="status">正在检查模型配置。自由研究检索公开资料，历史案例也可随时体验。</p>
+          <div class="prompt-grid">
+            <button class="prompt-card" data-mode="live" data-prompt="请研究 MRVL（Marvell）的业务和最近公开消息，区分已知事实、增长判断和仍需核实的部分。"><span class="prompt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4v16M12 10h8v10M2 20h20M7 9v2M7 14v2M16 13v2"/></svg></span><span class="prompt-title">看懂一家公司 <span aria-hidden="true">↗</span></span><span class="prompt-description">增长来自哪里？<br>以 MRVL 的业务为例。</span><span class="prompt-category">MRVL · COMPANY RESEARCH</span></button>
+            <button class="prompt-card" data-mode="live" data-prompt="请核实 AMD 最近的公开消息。哪些影响经营预期，哪些还只是推测？保留重要的反对证据并标明来源。"><span class="prompt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5l2 2 4-4"/></svg></span><span class="prompt-title">核实一条消息 <span aria-hidden="true">↗</span></span><span class="prompt-description">重要变化，还是市场噪音？<br>以 AMD 的消息为例。</span><span class="prompt-category">AMD · SIGNAL & EVIDENCE</span></button>
+            <button class="prompt-card" data-mode="live" data-prompt="请研究 MSFT（微软）的近期股价与公开经营信息。哪些变化有来源支持，哪些因果解释尚未得到证实？"><span class="prompt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 15l4-5 4 2 6-7M16 5h4v4"/></svg></span><span class="prompt-title">读懂一次涨跌 <span aria-hidden="true">↗</span></span><span class="prompt-description">价格与经营如何关联？<br>以 MSFT 的变化为例。</span><span class="prompt-category">MSFT · MARKET CONTEXT</span></button>
+          </div>
+          <button class="case-banner" data-query="我关注 NVDA，最近新闻很多。帮我结合财报、股价变化和市场讨论，判断哪些信息真正改变了公司的经营预期。"><span class="case-mark">N</span><span class="case-banner-copy"><strong>体验完整流程：NVIDIA 历史案例</strong><span>固定历史证据，无需模型配置 · 提问 → 证据 → 判断 → 更新</span></span><span class="case-chip">历史回放 · 非实时</span><span class="case-arrow" aria-hidden="true">↗</span></button>
+          <div class="principles"><span><i aria-hidden="true">✓</i> 事实有来源</span><span><i aria-hidden="true">↳</i> 判断有条件</span><span><i aria-hidden="true">↻</i> 变化可追踪</span></div>
+        </section>
+
+        <section id="watchlist-view" class="watchlist-view" hidden aria-labelledby="watchlist-heading"><span class="eyebrow">YOUR RESEARCH, OVER TIME</span><h1 id="watchlist-heading">关注判断，<br>也关注它如何改变。</h1><p>保存的研究只存储在当前浏览器。新证据回放由你主动触发，不会在后台自动监控或推送。</p><div id="watchlist-cards"></div></section>
+        <div class="thread-layout" id="thread-layout" hidden><section class="conversation" id="conversation" aria-label="研究对话"></section><div id="evidence-root"></div></div>
+        <div class="loading-card" id="loading" hidden role="status" aria-live="polite"><span class="loading-symbol" aria-hidden="true">✳</span><div><strong>正在分析你的问题</strong><p id="loading-message">整理证据、判断依据与需要保留的不确定性…</p></div><button class="button button-subtle" data-action="cancel">取消</button></div>
+        <div class="error-panel" id="error-panel" hidden role="alert"><span aria-hidden="true">!</span><div><strong>这次研究暂未完成</strong><p id="error-message"></p><button class="button button-subtle" data-action="retry">重试</button></div></div>
+      </div>
+
+      <footer class="composer-area" id="composer-area">
+        <div class="composer-wrap"><div class="horizon-row"><span>关注时间</span><div class="horizon-options" role="group" aria-label="关注时间"><button data-horizon="unspecified" aria-pressed="true">暂不设定</button><button data-horizon="short" aria-pressed="false">短期变化</button><button data-horizon="half-year" aria-pressed="false">未来半年</button></div><span class="horizon-context" id="horizon-context">可随时调整研究视角</span></div>
+          <div class="position-row"><span>我的情况 <small>可选</small></span><div class="position-options" role="group" aria-label="持仓情况，只采用你的主动选择"><button data-position="unspecified" aria-pressed="true">暂不说明</button><button data-position="held" aria-pressed="false">已持有</button><button data-position="considering" aria-pressed="false">准备买入</button></div><span class="position-context" id="position-context">关注不等于持仓</span></div>
+          <form id="research-form" class="composer"><label class="sr-only" for="query-input">你的研究问题</label><textarea id="query-input" name="query" rows="2" maxlength="4000" placeholder="输入公司或股票代码，例如：MRVL 的增长有哪些证据支持？" required></textarea><div class="composer-bottom"><span class="composer-mode" id="mode-note"><span class="status-dot"></span> 正在确认研究服务</span><button id="send-button" class="send-button" type="submit" aria-label="发送研究问题"><span class="send-label">开始研究</span><span aria-hidden="true">↑</span></button></div></form>
+          <div class="composer-footnote"><span>研见辅助理解信息，不代替你的投资决定。</span><span>Enter 发送 <span class="key-separator">·</span> Shift + Enter 换行</span></div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="watch-dialog" class="app-dialog" aria-labelledby="watch-dialog-title"><form method="dialog"><div class="dialog-kicker">KEEP A REASON, NOT JUST A TICKER</div><h2 id="watch-dialog-title">保存这次研究？</h2><p id="save-description">保存当前证据、判断与改变条件，之后可以对比新的研究结果。</p><div class="save-preview" id="save-preview"></div><div class="privacy-box"><strong>由你确认，才会保存。</strong><p>仅保存在此浏览器的本地存储，不代表持仓，不会发起交易，也不会自动监控。清除浏览器数据会移除这些记录。</p></div><div class="dialog-actions"><button class="button button-subtle" value="cancel">暂不保存</button><button class="button button-primary" id="confirm-save" value="confirm">确认保存并关注</button></div></form></dialog>
+  <dialog id="about-dialog" class="app-dialog about-dialog" aria-labelledby="about-title"><div class="dialog-kicker">RESEARCH WITH REASONS</div><h2 id="about-title">把依据放在结论旁边。</h2><p>研见是一款面向普通投资者的综合型研究助手，帮助你理解公司、核实消息、解释行情，并追踪重要判断的变化。</p><div class="about-principles"><section><span>01</span><h3>AI 自动完成</h3><p>在可用数据范围内整理材料、合并重复信息、关联证据，形成有条件的解释。材料缺失或存在分歧时明确说明。</p></section><section><span>02</span><h3>由你参与确认</h3><p>提出问题、选择研究期限、追问不确定性；保存关注前由你确认。浏览记录不被推断成持仓或风险偏好。</p></section><section><span>03</span><h3>两种模式，明确区分</h3><p>案例回放使用固定历史证据演示完整流程，不是实时监测。真实问答需要服务端配置模型；内容以每条证据的日期为准。</p></section></div><p class="about-risk">评估重点：重要事件是否遗漏、结论是否被证据支持、用户能否区分事实与推断。收益与点击率不能替代这些标准。</p><form method="dialog" class="dialog-actions"><button class="button button-primary">明白了</button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

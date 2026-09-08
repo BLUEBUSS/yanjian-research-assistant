@@ -1,0 +1,7 @@
+.env
+.env.local
+artifacts/
+release/
+node_modules/
+WORKSPACE/
+*.log
